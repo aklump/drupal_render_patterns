@@ -59,7 +59,7 @@ abstract class Pattern implements PatternInterface {
           }
           try {
             if (is_array($definition['type'])) {
-              $definition['type'] = array_first($definition['type']);
+              $definition['type'] = array_values($definition['type'])[0] ?? NULL;
             }
             $definition['default'] = DefaultValue::get($definition['type']);
           }
