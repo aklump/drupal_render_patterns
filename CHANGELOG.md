@@ -6,17 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
-- lorem
+
+## [4.2.3] - 2026-11-29
+
+### Fixed
+
+- Replace array_first() helper (doesn't exist) with native PHP handling.
 
 ## [4.0.0] - 2021-10-04
 
 ### Added
+
 - Standard namespaces so core auto-loading is used.
 
 ### Changed
-- Pattern classes should now be namespaced to their extension, like other classes.  For example of your theme `foo_theme` is providing classes they should be namespaced to `Drupal\foo_theme\RenderPatterns\`.  They should be saved to _foo_theme/src/RenderPatterns/_.  The same is true for modules that provide render pattern(s).
+
+- Pattern classes should now be namespaced to their extension, like other classes. For example of your theme `foo_theme` is providing classes they should be namespaced to `Drupal\foo_theme\RenderPatterns\`. They should be saved to _foo_theme/src/RenderPatterns/_. The same is true for modules that provide render pattern(s).
 
 ### Removed
+
 - `render_patterns_get`
 - `hook_render_patterns_info`
 - `hook_render_patterns_info_alter`
