@@ -197,7 +197,7 @@ abstract class Pattern implements PatternInterface {
           throw new PatternException(get_class($this), sprintf('Property "%s", (%s), is not any instance of: %s.', $key, $actual_type, implode(',', $schema_type)));
         }
         else {
-          throw new PatternException(get_class($this), sprintf('Property "%s", ($s), is not an instance of %s.', $key, $actual_type, $schema_type));
+          throw new PatternException(get_class($this), sprintf('Property "%s", (%s), is not an instance of %s.', $key, $actual_type, $schema_type));
         }
       }
     }
@@ -245,8 +245,9 @@ abstract class Pattern implements PatternInterface {
    */
   public static function get(array $values = []): PatternInterface {
     try {
-      if (in_array(ContainerInjectionInterface::class, class_implements(static::class))) {
-        $instance = static::create(\Drupal::getContainer());
+      $class = static::class;
+      if (is_subclass_of($class, ContainerInjectionInterface::class)) {
+        $instance = $class::create(\Drupal::getContainer());
       }
       else {
         $instance = new static();
